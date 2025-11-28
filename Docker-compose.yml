@@ -1,0 +1,34 @@
+version: '3.9'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql_container
+    environment:
+      MYSQL_ROOT_PASSWORD: Ammu2008
+      MYSQL_DATABASE: music
+    # Remove this line
+    # ports:
+    #   - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+
+  backend:
+    build: ./backend/backend
+    container_name: backend_container
+    ports:
+      - "8081:8081"
+    depends_on:
+      - mysql
+
+  frontend:
+    build: ./melody-keeper-14-main/melody-keeper-14-main
+    container_name: frontend_container
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  mysql-data:
